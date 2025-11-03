@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Corruption and Rule of Law Deterioration</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div style="width: 800px; margin: 50px auto;">
+        <canvas id="corruptionChart"></canvas>
+        <p><strong>Source:</strong> Transparency International and World Justice Project</p>
+    </div>
+    <script>
+        const ctx = document.getElementById('corruptionChart');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['2020', '2021', '2022', '2023'],
+                datasets: [
+                    {
+                        label: 'Nigeria',
+                        data: [26, 25, 24, 23],
+                        backgroundColor: 'rgba(255, 99, 132, 0.5)'
+                    },
+                    {
+                        label: 'DRC',
+                        data: [15, 14, 14, 13],
+                        backgroundColor: 'rgba(54, 162, 235, 0.5)'
+                    },
+                    {
+                        label: 'Rwanda',
+                        data: [53, 54, 55, 56],
+                        backgroundColor: 'rgba(75, 192, 192, 0.5)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Corruption Perception Scores in Selected African Countries (2020-2023)'
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

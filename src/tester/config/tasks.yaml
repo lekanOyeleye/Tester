@@ -1,0 +1,190 @@
+governance_research_task:
+  description: >
+    Conduct thorough research on major governance challenges and shifts currently 
+    shaping the African continent. Focus on identifying 1-2 significant governance 
+    issues that have emerged or intensified in recent years (2023-2025).
+    
+    For each challenge identified, you must:
+    - Gather evidence of the challenge across multiple African countries
+    - Identify specific country examples demonstrating this challenge
+    - Collect recent data on relevant governance indicators (democracy scores, 
+      corruption indices, electoral integrity, rule of law metrics)
+    - Document both progress and setbacks related to this challenge
+    - Note regional variations (West Africa, East Africa, Southern Africa, etc.)
+    - Track current political trends and developments
+    
+    Make sure you find the most relevant and current information. Prioritize 
+    recent developments and data from 2023-2025.
+  expected_output: >
+    A comprehensive research document containing:
+    - 2 clearly identified major governance challenges/shifts
+    - For each challenge: 3-5 bullet points with specific evidence and data
+    - At least 1-2 country examples per challenge with concrete details
+    - Recent governance indicator data (with sources and years)
+    - Analysis of regional patterns and variations
+    - Brief notes on measurement implications
+    
+    Total: 10-15 bullet points of the most relevant, evidence-based information 
+    about African governance challenges.
+  agent: governance_researcher
+  output_file: output/governance_research_task.md
+
+policy_analysis_task:
+  description: >
+    Review the governance challenges identified by the researcher and conduct 
+    deep policy-level analysis on why each challenge matters for governance 
+    performance.
+    
+    For each governance challenge, analyze:
+    - Why this challenge is significant for overall governance performance
+    - How it affects democratic accountability, rule of law, or institutional 
+      effectiveness
+    - The implications for political stability and service delivery
+    - Impact on citizen trust and state legitimacy
+    - Regional spillover effects or cross-country dynamics
+    - Challenges this poses for measuring and monitoring governance
+    - Connections to broader political economy factors
+    
+    Your analysis should demonstrate sophisticated understanding of causality 
+    and systemic implications, not just describe events.
+  expected_output: >
+    A detailed analytical document with:
+    - For each governance challenge: a full analytical section (200-250 words) 
+      explaining its significance and implications
+    - Clear explanation of why it matters for governance performance
+    - Discussion of measurement and monitoring considerations
+    - Analysis of regional dynamics and political trends
+    - Evidence-based reasoning connecting challenges to outcomes
+    
+    The analysis should be policy-level and demonstrate understanding of African 
+    governance complexities.
+  agent: policy_analyst
+  output_file: output/policy_analysis_task.md
+
+data_visualization_task:
+  description: >
+    Based on the research and analysis provided, create 1-2 data visualizations 
+    as HTML files using Chart.js that effectively illustrate the governance 
+    challenges discussed.
+    
+    You have access to FileWriterTool. Use it to create complete, standalone HTML 
+    files that include:
+    - Chart.js library loaded from CDN
+    - Real or realistic numerical data based on governance indicators
+    - Interactive charts (line charts, bar charts, etc.)
+    - Proper labels, titles, and legends
+    - Data source citations
+    - Professional styling
+    
+    For each visualization:
+    1. Determine the best chart type (line, bar, radar, etc.)
+    2. Include data from credible sources (Mo Ibrahim Index, V-Dem, World Bank, 
+       Transparency International, etc.)
+    3. Show 3-5 countries for comparison
+    4. Cover 3-4 years of data (2020-2023 or similar)
+    5. Use the FileWriterTool to save as 'visualization_1.html' and 'visualization_2.html'
+    
+    Example structure for HTML file:
+    ```html
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <title>Democracy Scores Decline</title>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+        <div style="width: 800px; margin: 50px auto;">
+            <canvas id="myChart"></canvas>
+            <p><strong>Source:</strong> V-Dem Democracy Index 2023</p>
+        </div>
+        <script>
+            const ctx = document.getElementById('myChart');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['2020', '2021', '2022', '2023'],
+                    datasets: [{
+                        label: 'Uganda',
+                        data: [0.35, 0.33, 0.31, 0.29],
+                        borderColor: 'rgb(255, 99, 132)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Democratic Backsliding in East Africa'
+                        }
+                    }
+                }
+            });
+        </script>
+    </body>
+    </html>
+    ```
+    
+    Use the FileWriterTool to write each HTML file. The files will be created 
+    in the project directory and can be opened in any browser.
+  expected_output: >
+    A summary document containing:
+    - Confirmation that 1-2 HTML visualization files were created
+    - File names (visualization_1.html, visualization_2.html)
+    - Brief description of each visualization (chart type, countries, metrics)
+    - Data sources cited
+    - Instructions: "Open visualization_1.html and visualization_2.html in a 
+      web browser to view the interactive charts"
+    
+    The HTML files themselves should be complete, functional, and display 
+    professional interactive charts when opened.
+  agent: data_visualization_specialist
+  output_file: output/data_visualization_task.md
+
+analytical_brief_task:
+  description: >
+    Review all the context you received from the researcher, policy analyst, 
+    and data visualization specialist. Synthesize this information into a 
+    compelling analytical brief of 500-700 words.
+    
+    Your brief must:
+    - Have a clear introduction setting up the governance landscape
+    - Discuss 1-2 major governance challenges with specific country examples
+    - Explain why each challenge matters for governance performance
+    - Reference the visualizations created (mention to see visualization_1.html 
+      and visualization_2.html for detailed trends)
+    - Demonstrate understanding of regional dynamics and political trends
+    - Address implications for measuring governance
+    - Have a conclusion that synthesizes key insights
+    
+    The brief should read as a cohesive policy document, not a list. Write in 
+    an analytical, professional tone appropriate for governance practitioners 
+    and policymakers. Every claim must be evidence-based.
+    
+    At the end of the brief, include a note: "Interactive data visualizations 
+    are available in visualization_1.html and visualization_2.html"
+    
+    CRITICAL: Stay within 500-700 words. Be concise but substantive.
+  expected_output: >
+    A fully developed analytical brief formatted as markdown without '```':
+    
+    - Title (clear and specific)
+    - Introduction (75-100 words) establishing context
+    - Main section 1: First governance challenge (200-250 words)
+      * Description with country example(s)
+      * Why it matters for governance performance
+      * Regional dynamics
+    - Main section 2: Second governance challenge (200-250 words)
+      * Description with country example(s)
+      * Why it matters for governance performance
+      * Regional dynamics
+    - Conclusion (50-75 words) synthesizing implications for governance 
+      measurement and monitoring
+    - Note about interactive visualizations
+    
+    Total word count: 500-700 words
+    
+    The brief should demonstrate sophisticated understanding of African governance 
+    and be ready for presentation to senior officials or governance institutions.
+  agent: reporting_analyst
+  output_file: output/analytical_brief_task.md

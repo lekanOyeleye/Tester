@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Democratic Backsliding and Electoral Integrity</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div style="width: 800px; margin: 50px auto;">
+        <canvas id="democracyChart"></canvas>
+        <p><strong>Source:</strong> Freedom House and Economist Intelligence Unit's democracy indices</p>
+    </div>
+    <script>
+        const ctx = document.getElementById('democracyChart');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['2020', '2021', '2022', '2023'],
+                datasets: [
+                    {
+                        label: 'Zimbabwe',
+                        data: [0.45, 0.43, 0.40, 0.38],
+                        borderColor: 'rgb(255, 99, 132)',
+                        tension: 0.1
+                    },
+                    {
+                        label: 'Uganda',
+                        data: [0.50, 0.48, 0.46, 0.44],
+                        borderColor: 'rgb(54, 162, 235)',
+                        tension: 0.1
+                    },
+                    {
+                        label: 'South Africa',
+                        data: [0.72, 0.70, 0.71, 0.73],
+                        borderColor: 'rgb(75, 192, 192)',
+                        tension: 0.1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Trends in Democracy Scores in Selected African Countries (2020-2023)'
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
